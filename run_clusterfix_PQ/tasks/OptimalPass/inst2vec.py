@@ -224,7 +224,7 @@ def main():
     parser.add_argument('--lstm_hidden_dim', type=int, default=128)
     parser.add_argument('--lstm_layers', type=int, default=2)
     parser.add_argument('--lstm_dropout', type=float, default=0.2)
-    parser.add_argument('--lstm_epochs', type=int, default=50)
+    parser.add_argument('--lstm_epochs', type=int, default=100)
     parser.add_argument('--lr', type=float, default=1e-4)
     parser.add_argument('--batch_size', type=int, default=64)
 
