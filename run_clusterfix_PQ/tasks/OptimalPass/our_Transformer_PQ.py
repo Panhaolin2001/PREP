@@ -264,9 +264,9 @@ def train_and_evaluate_mlp_classifier(X_train, y_train, X_val, y_val, X_test, y_
 
 def main():
     parser = argparse.ArgumentParser(description="使用 PQ 编码评估最佳 Pass 预测 (带自动计算)。")
-    parser.add_argument('--spectrums_dir', type=str, required=True, help="存放/保存 bestpass_spectrums_ir_*.pkl 文件的目录。")
-    parser.add_argument('--vocab_dir', type=str, required=True, help="包含 pq_index.bin 的目录。")
-    parser.add_argument('--encoder_model_path', type=str, required=True, help="预训练的 pq_bert_encoder.pth 文件路径。")
+    parser.add_argument('--spectrums_dir', type=str, default="/root/project/PREP/run_clusterfix_PQ/tasks/OptimalPass/output/classification_best_pass_pq", help="存放/保存 bestpass_spectrums_ir_*.pkl 文件的目录。")
+    parser.add_argument('--vocab_dir', type=str, default="/root/project/PREP/run_clusterfix_PQ/output/vocabulary", help="包含 pq_index.bin 的目录。")
+    parser.add_argument('--encoder_model_path', type=str, default="/root/project/PREP/run_clusterfix_PQ/output/vocabulary/pq_bert_encoder.pth", help="预训练的 pq_bert_encoder.pth 文件路径。")
     parser.add_argument('--train_dir', type=str, default="/root/project/PREP/dataset/train")
     parser.add_argument('--val_dir', type=str, default="/root/project/PREP/dataset/val")
     parser.add_argument('--test_dir', type=str, default="/root/project/PREP/dataset/test")
@@ -310,7 +310,7 @@ def main():
     if len(X_train) == 0: logging.error("未能为训练集生成任何 embedding，程序中止。"); return
     
     logging.info("--- 阶段 3: 训练并评估 MLP 分类器 ---")
-    acc_top1, acc_top5 = train_and_evaluate_mlp_classifier(X_train, y_train, X_val, y_val, X_test, y_test, args)
+    acc_top1, acc_top5 = train_and_evaluate_mlp_classifier(X_train, y_train, X_val, y_val, X_val, y_val, args)
 
     logging.info("--- 阶段 4: 生成并保存评估报告 ---")
     report_path = os.path.join(args.output_dir, f"report_best_pass_pq_agg_{args.aggregation}.txt")

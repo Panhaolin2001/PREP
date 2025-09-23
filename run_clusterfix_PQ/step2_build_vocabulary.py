@@ -38,8 +38,8 @@ def stream_read_npy(file_path):
 
 def main():
     parser = argparse.ArgumentParser(description="步骤 2 (PQ版): 使用乘积量化构建行为词汇表。")
-    parser.add_argument('--corpus_file', type=str, default="/root/project/PREP/run_clusterfix_PQ/output/corpus/reaction_vectors_relative.npy")
-    parser.add_argument('--output_dir', type=str, default="/root/project/PREP/run_clusterfix_PQ/output/vocabulary")
+    parser.add_argument('--corpus_file', type=str, default="/root/project/PREP/run_clusterfix_PQ/output/corpus/reaction_vectors.npy")
+    parser.add_argument('--output_dir', type=str, default="/root/project/PREP/run_clusterfix_PQ/output/vocabulary_no_relative")
     # --- 关键修改: PQ 相关参数 ---
     parser.add_argument('--num_subquantizers', '-M', type=int, default=7, help="PQ 的子量化器数量 (M)。必须能被向量维度 56 整除。")
     parser.add_argument('--bits_per_code', type=int, default=8, help="每个子量化器中质心数量的比特数 (通常为 8，即 2^8=256 个质心)。")

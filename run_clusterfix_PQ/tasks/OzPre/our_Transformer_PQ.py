@@ -178,7 +178,17 @@ def generate_data_for_set(file_list, args, embedder):
 # ==============================================================================
 class MLPRegressor(nn.Module):
     def __init__(self, input_dim, hidden_dim):
-        super().__init__(); self.net = nn.Sequential(nn.Linear(input_dim, hidden_dim), nn.ReLU(), nn.Linear(hidden_dim, hidden_dim // 2), nn.ReLU(), nn.Linear(hidden_dim // 2, 1))
+        super().__init__(); 
+        self.net = nn.Sequential(
+            nn.Linear(input_dim, hidden_dim), nn.ReLU(),
+            nn.Linear(hidden_dim, hidden_dim // 2), nn.ReLU(),
+            nn.Linear(hidden_dim // 2, hidden_dim // 4), nn.ReLU(),
+            nn.Linear(hidden_dim // 4, hidden_dim // 8), nn.ReLU(),
+            nn.Linear(hidden_dim // 8, hidden_dim // 16), nn.ReLU(),
+            nn.Linear(hidden_dim // 16, hidden_dim // 32), nn.ReLU(),
+            nn.Linear(hidden_dim // 32, hidden_dim // 64), nn.ReLU(),
+            nn.Linear(hidden_dim // 64, 1)
+        )
     def forward(self, x): return self.net(x)
 
 def train_and_evaluate_mlp_regressor(X_train, y_train, X_val, y_val, X_test, y_test, args):
