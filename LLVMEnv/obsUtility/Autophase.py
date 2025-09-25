@@ -19,4 +19,34 @@ def get_autophase_obs(ir_file_path, llvm_version="llvm-10.0.0"):
     # max_value = result_dict[max_key]
 
     # result_dict = {key: (value / max_value) for key, value in result_dict.items() if key != max_key}
+    # return result_dict
     return result
+
+
+
+def get_autophase_obs_1(ir_file_path, llvm_version="llvm-10.0.0"):
+    project_directory = os.path.dirname(os.path.abspath(__file__))
+    library_path = None
+    library_path = os.path.join(project_directory, '../../DLL/', 'libAutophase_10_0_0.so')
+    
+    result_array = (AutophaseDataStruct * 56)()
+    autophase_lib = ctypes.CDLL(library_path)
+
+    autophase_lib.GetAutophase(ir_file_path.encode(), result_array)
+    result_dict = {item.name.decode(): item.value for item in result_array}
+    # result =[i for i in result_dict.values()]
+    # max_key = max(result_dict, key=result_dict.get)
+    # max_value = result_dict[max_key]
+
+    # result_dict = {key: (value / max_value) for key, value in result_dict.items() if key != max_key}
+    return result_dict
+    # return result
+
+from pathlib import Path
+ll_code = Path("/root/project/PREP/blas-v0_5.ll").read_text()
+autophase_result = get_autophase_obs_1(ll_code)
+AUTOPHASE_FEATURE_NAMES = autophase_result.keys()
+
+# ll_code = Path("/root/project/PREP/blas-v0_5.ll").read_text()
+# autophase_result = get_autophase_obs(ll_code)
+# print(autophase_result)
